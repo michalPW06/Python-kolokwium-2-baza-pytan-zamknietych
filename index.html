@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python 3 — Baza pytań zamkniętych (Moduły III, IV i V)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Wróć do ekranu startowego">
+        <span class="brand-icon" aria-hidden="true">🐍</span>
+        <div>
+          <h1>Python 3 — Quizy</h1>
+          <p class="brand-sub">Programowanie 3 · Moduły III, IV i V · <span id="totalDbCount">272</span> pytań</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="backToSetupBtn" class="btn btn-ghost hidden" type="button">
+          ← Ustawienia
+        </button>
+        <button id="themeToggleBtn" class="btn btn-icon" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== SETUP VIEW ==================== -->
+    <section id="setupView" class="view">
+      <div class="card">
+        <h2 class="section-title">1. Wybierz tryb</h2>
+        <div class="mode-grid">
+          <button type="button" class="mode-card active" data-mode="study">
+            <div class="mode-header">
+              <span class="mode-icon">📖</span>
+              <strong>Tryb nauki</strong>
+            </div>
+            <p>Natychmiastowe sprawdzenie odpowiedzi po kliknięciu + wyjaśnienie, idealny do przyswajania materiału.</p>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="exam">
+            <div class="mode-header">
+              <span class="mode-icon">⏱️</span>
+              <strong>Tryb egzaminu / kolokwium</strong>
+            </div>
+            <p>Losowa pula pytań, opcjonalny timer i wynik z pełnym przeglądem błędów dopiero na końcu.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header-row">
+          <h2 class="section-title">2. Zakres pytań</h2>
+          <span class="pill" id="selectedCountBadge">Wybrano: 126 pytań</span>
+        </div>
+
+        <div class="presets-row">
+          <button type="button" class="preset-btn preset-primary" data-preset="kol2">🎯 Tylko Kolokwium 2 (Moduł IV + V · 124)</button>
+          <button type="button" class="preset-btn" data-preset="all">Wszystkie (272)</button>
+          <button type="button" class="preset-btn" data-preset="mod4">Moduł IV (51)</button>
+          <button type="button" class="preset-btn" data-preset="mod5">Moduł V (73)</button>
+          <button type="button" class="preset-btn" data-preset="mod3">Moduł III (148)</button>
+          <button type="button" class="preset-btn preset-muted" data-preset="none">Odznacz wszystko</button>
+        </div>
+
+        <div class="modules-filter">
+          <div class="module-group">
+            <h3 class="module-heading">Moduł IV — Programowanie obiektowe (Kolokwium 2)</h3>
+            <div id="mod4Chips" class="chips-grid"></div>
+          </div>
+          <div class="module-group">
+            <h3 class="module-heading">Moduł V — Dekoratory, wyjątki i dokumentacja (Kolokwium 2)</h3>
+            <div id="mod5Chips" class="chips-grid"></div>
+          </div>
+          <div class="module-group">
+            <h3 class="module-heading">Moduł III — Składnia, pętle, iteratory i funkcje (Kolokwium 1 / Egzamin)</h3>
+            <div id="mod3Chips" class="chips-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">3. Opcje sesji</h2>
+        <div class="options-grid">
+          <label class="toggle-row">
+            <input type="checkbox" id="shuffleQuestionsToggle" checked />
+            <span>Losuj kolejność pytań</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="shuffleOptionsToggle" checked />
+            <span>Losuj kolejność odpowiedzi (A / B / C)</span>
+          </label>
+        </div>
+
+        <div id="examSettingsBox" class="exam-settings hidden">
+          <div class="exam-setting-group">
+            <label for="examCountSelect">Liczba pytań w egzaminie:</label>
+            <select id="examCountSelect" class="select-input">
+              <option value="15">15 pytań</option>
+              <option value="20" selected>20 pytań</option>
+              <option value="30">30 pytań</option>
+              <option value="50">50 pytań</option>
+              <option value="all">Wszystkie z wybranego zakresu</option>
+            </select>
+          </div>
+          <div class="exam-setting-group">
+            <label for="examTimerSelect">Limit czasu (opcjonalny):</label>
+            <select id="examTimerSelect" class="select-input">
+              <option value="0">Bez limitu czasu</option>
+              <option value="10">10 minut</option>
+              <option value="15" selected>15 minut</option>
+              <option value="20">20 minut</option>
+              <option value="30">30 minut</option>
+              <option value="45">45 minut</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-bar">
+        <button id="startQuizBtn" class="btn btn-primary btn-lg" type="button">
+          Rozpocznij naukę (126 pytań)
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="quizView" class="view hidden">
+      <div class="quiz-meta-bar">
+        <div class="quiz-meta-left">
+          <span class="pill pill-accent" id="quizProgressLabel">Pytanie 1 / 20</span>
+          <span class="pill" id="quizPartBadge">Część III.6</span>
+        </div>
+        <div class="quiz-meta-right">
+          <span class="pill pill-success hidden" id="studyScoreBadge">Poprawne: 0 / 0</span>
+          <span class="pill pill-timer hidden" id="examTimerBadge">⏱ 15:00</span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBarFill" class="progress-fill"></div>
+      </div>
+
+      <article class="card question-card">
+        <div id="questionText" class="question-text"></div>
+        <div id="questionCodeWrap" class="code-wrap hidden"></div>
+
+        <div id="optionsContainer" class="options-list" role="radiogroup" aria-label="Opcje odpowiedzi"></div>
+
+        <div id="studyFeedback" class="feedback-box hidden" aria-live="polite"></div>
+      </article>
+
+      <div class="quiz-nav-bar">
+        <button id="prevQuestionBtn" class="btn btn-secondary" type="button">← Poprzednie</button>
+        <div class="quiz-nav-right">
+          <button id="finishQuizBtn" class="btn btn-danger hidden" type="button">Zakończ i sprawdź</button>
+          <button id="nextQuestionBtn" class="btn btn-primary" type="button">Następne →</button>
+        </div>
+      </div>
+
+      <div id="examNavigator" class="card navigator-card hidden">
+        <div class="navigator-header">
+          <span>Nawigacja po pytaniach</span>
+          <span id="answeredCountLabel" class="muted-text">Odpowiedziano: 0 / 20</span>
+        </div>
+        <div id="navigatorGrid" class="navigator-grid"></div>
+      </div>
+
+      <p class="shortcuts-hint">
+        Skróty klawiszowe: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> wybór odpowiedzi · <kbd>Enter</kbd> / <kbd>→</kbd> następne · <kbd>←</kbd> poprzednie
+      </p>
+    </section>
+
+    <!-- ==================== RESULTS VIEW ==================== -->
+    <section id="resultsView" class="view hidden">
+      <div class="card results-hero">
+        <div class="score-circle" id="scoreCircle">
+          <span id="scorePercentText">0%</span>
+        </div>
+        <div class="results-summary">
+          <h2 id="resultsHeading">Wynik sesji</h2>
+          <p id="resultsSubtitle" class="muted-text"></p>
+          <div class="stats-row">
+            <div class="stat-chip stat-correct">
+              <span class="stat-val" id="statCorrect">0</span>
+              <span class="stat-lbl">Poprawne</span>
+            </div>
+            <div class="stat-chip stat-wrong">
+              <span class="stat-val" id="statWrong">0</span>
+              <span class="stat-lbl">Błędne</span>
+            </div>
+            <div class="stat-chip stat-skipped">
+              <span class="stat-val" id="statSkipped">0</span>
+              <span class="stat-lbl">Pominięte</span>
+            </div>
+            <div class="stat-chip stat-time">
+              <span class="stat-val" id="statTime">00:00</span>
+              <span class="stat-lbl">Czas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button id="retryWrongBtn" class="btn btn-primary hidden" type="button">🔁 Powtórz tylko błędne</button>
+        <button id="restartSameBtn" class="btn btn-secondary" type="button">🔄 Nowa sesja (te same ustawienia)</button>
+        <button id="backSetupFromResultsBtn" class="btn btn-ghost" type="button">⚙️ Zmień zakres / tryb</button>
+      </div>
+
+      <div class="card">
+        <div class="section-header-row">
+          <h3 class="section-title">Przegląd odpowiedzi</h3>
+          <div class="review-filters">
+            <button type="button" class="filter-tab active" data-filter="all">Wszystkie</button>
+            <button type="button" class="filter-tab" data-filter="wrong">Błędne i pominięte</button>
+            <button type="button" class="filter-tab" data-filter="correct">Poprawne</button>
+          </div>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
