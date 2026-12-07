@@ -3999,324 +3999,324 @@ const QUESTIONS_DB = [
         "id":  236,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Jaki jest związek między `assert` a wyjątkami?",
+        "question":  "Kiedy podczas importowania modułu pomijany jest etap jego kompilacji do postaci kodu bajtowego (`.pyc`)?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "assert to specjalny rodzaj pętli",
-                        "assert nigdy nie zgłasza wyjątków",
-                        "assert w przypadku nieprawdziwego warunku zgłasza AssertionError"
+                        "Zawsze wtedy, gdy moduł jest importowany po raz pierwszy w historii projektu.",
+                        "Gdy moduł zawiera wyłącznie definicje funkcji i klas bez instrukcji warunkowych.",
+                        "Gdy istnieje już aktualny plik .pyc z odpowiedniej wersji Pythona, a plik źródłowy modułu nie był od tego czasu modyfikowany."
                     ],
         "correctIndex":  2,
-        "explanation":  ""
+        "explanation":  "Jeżeli gotowy plik `.pyc` jest aktualny i zgodny z wersją interpretera, Python wczytuje go bezpośrednio zamiast kompilować kod źródłowy od nowa."
     },
     {
         "id":  237,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Które stwierdzenie jest prawdziwe dla pętli `for` i wyjątków?",
+        "question":  "Które miejsce jest przeszukiwane przez interpreter Pythona jako pierwsze podczas próby odnalezienia importowanego modułu?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "Wyjątki zgłoszone w ciele pętli można obsłużyć w try/except otaczając całą pętlę",
-                        "for nie może być w ogóle użyty wewnątrz bloku try",
-                        "Pętla for sama automatycznie przechwytuje wszystkie wyjątki"
+                        "Katalogi biblioteki standardowej dostarczane wraz z interpreterem.",
+                        "Katalog site-packages przeznaczony dla zewnętrznych pakietów rozszerzeń.",
+                        "Katalog główny programu, czyli katalog, w którym zapisany jest uruchamiany plik najwyższego poziomu."
                     ],
-        "correctIndex":  0,
-        "explanation":  ""
+        "correctIndex":  2,
+        "explanation":  "Kolejność przeszukiwania w `sys.path` zaczyna się od katalogu głównego programu (zawierającego plik najwyższego poziomu), przed `PYTHONPATH`, biblioteką standardową i `site-packages`."
     },
     {
         "id":  238,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Który z poniższych fragmentów kodu jest poprawny?",
+        "question":  "W jaki sposób instrukcje `import` oraz `from` działają w odniesieniu do obiektów zdefiniowanych w importowanym module?",
         "code":  "",
-        "isCodeOptions":  true,
+        "isCodeOptions":  false,
         "options":  [
-                        "try:\n    x = int(\"10\")\nfinally:\n    print(\"Koniec\")",
-                        "try:\n    x = int(\"10\")\nelse:\n    print(\"Koniec\")",
-                        "finally:\n    x = int(\"10\")"
+                        "Działają jak instrukcje przypisania – wiążą nazwy z istniejącymi obiektami bez ich kopiowania, więc zaimportowane obiekty mutowalne można modyfikować.",
+                        "Tworzą głębokie kopie wszystkich obiektów, dlatego zmiana listy zaimportowanej z modułu nigdy nie wpływa na oryginał.",
+                        "Automatycznie konwertują wszystkie zaimportowane struktury danych na typy niemutowalne (np. listy na krotki)."
                     ],
         "correctIndex":  0,
-        "explanation":  ""
+        "explanation":  "Importowanie przypisuje referencje do obiektów w przestrzeni nazw modułu importującego, co oznacza, że modyfikacja obiektu mutowalnego zmienia ten sam współdzielony obiekt."
     },
     {
         "id":  239,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Która konstrukcja poprawnie przechwytuje dowolny wyjątek w Pythonie?",
+        "question":  "Jaką wartość przyjmuje specjalny atrybut `__name__` w module, który został uruchomiony bezpośrednio jako plik najwyższego poziomu?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "try: ... except: ...",
-                        "attempt: ... except: ...",
-                        "try: ... catch: ..."
+                        "Pełną ścieżkę dostępu do pliku na dysku wraz z rozszerzeniem .py.",
+                        "Wartość None, ponieważ moduł główny nie posiada własnej przestrzeni nazw.",
+                        "Wartość \u0027__main__\u0027."
                     ],
-        "correctIndex":  0,
-        "explanation":  ""
+        "correctIndex":  2,
+        "explanation":  "Gdy plik jest uruchamiany bezpośrednio przez interpreter, atrybut `__name__` przyjmuje wartość `\u0027__main__\u0027`, natomiast przy imporcie przyjmuje nazwę modułu."
     },
     {
         "id":  240,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Jak poprawnie przechwycić wyjątek typu `ValueError` lub `TypeError` w jednym bloku?",
+        "question":  "Co w języku Python oznacza mieszany tryb użycia modułu?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "except (ValueError, TypeError):",
-                        "except ValueError(TypeError):",
-                        "except ValueError or TypeError:"
+                        "Jednoczesne użycie instrukcji import oraz from dla tego samego modułu w jednym skrypcie.",
+                        "Sytuację, w której ten sam plik może być używany zarówno jako moduł importowany, jak i jako plik najwyższego poziomu uruchamiany bezpośrednio.",
+                        "Łączenie w jednym pliku kodu w języku Python z kodem maszynowym kompilowanym statycznie."
                     ],
-        "correctIndex":  0,
-        "explanation":  ""
+        "correctIndex":  1,
+        "explanation":  "Tryb mieszany pozwala np. na uruchomienie testów przy bezpośrednim wywołaniu pliku oraz na udostępnienie samych narzędzi przy jego zaimportowaniu."
     },
     {
         "id":  241,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "W bloku `except` chcemy zalogować błąd, ale pozwolić, by wyjątek „poleciał dalej\". Jak to zrobić?",
+        "question":  "Jaki skutek przynosi poprzedzenie nazwy zmiennej w module pojedynczym znakiem podkreślenia (np. `_A`)?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "throw (bez argumentu)",
-                        "raise (bez argumentu)",
-                        "except (bez argumentu)"
+                        "Próba odwołania się do takiej zmiennej z innego pliku zawsze zakończy się zgłoszeniem wyjątku SyntaxError.",
+                        "Zmienna nie zostanie skopiowana podczas użycia instrukcji from ... import * oraz sygnalizuje programistom, że jest elementem wewnętrznym.",
+                        "Zmienna staje się stałą niemutowalną, której wartości nie można zmienić wewnątrz modułu."
                     ],
         "correctIndex":  1,
-        "explanation":  ""
+        "explanation":  "Nazwy zaczynające się od pojedynczego podkreślenia są pomijane przez instrukcję `from ... import *` i stanowią konwencję oznaczania prywatnych detali implementacji."
     },
     {
         "id":  242,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Która z poniższych praktyk jest sensowna w większym programie?",
+        "question":  "Jaką funkcję pełni lista nazw przypisana do zmiennej `__all__` wewnątrz modułu?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "Zawsze „połykać\" wyjątki, tzn. mieć puste bloki except: pass",
-                        "W bloku except zalogować błąd (np. używając modułu logging) i zdecydować, czy wyjątek ponownie zgłosić",
-                        "Zawsze kończyć program natychmiast po pierwszym wyjątku"
+                        "Wskazuje nazwy zmiennych, które mają zostać skopiowane podczas użycia instrukcji from ... import *.",
+                        "Fizycznie blokuje możliwość odczytu niewymienionych w niej zmiennych przy każdym rodzaju importu.",
+                        "Zawiera automatycznie generowany przez interpreter spis wszystkich zaimportowanych bibliotek standardowych."
                     ],
-        "correctIndex":  1,
-        "explanation":  ""
+        "correctIndex":  0,
+        "explanation":  "Zmienna `__all__` definiuje listę publicznych atrybutów kopiowanych do przestrzeni nazw modułu importującego przy imporcie z gwiazdką (`from ... import *`)."
     },
     {
         "id":  243,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Dlaczego konstrukcja `except:` jest zwykle uważana za zbyt ogólną?",
+        "question":  "W jakiej kolejności przebiegają trzy główne etapy importowania modułu przez interpreter Pythona?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "Może ukryć różne, nieoczekiwane błędy, których nie chcemy „połknąć\"",
-                        "Nie działa w Pythonie, jest błędna składniowo",
-                        "Działa tylko dla jednego konkretnego typu wyjątku"
+                        "1. Wykonanie kodu modułu, 2. Odszukanie pliku na dysku, 3. Zapisanie wyniku w pliku .pth.",
+                        "1. Skopiowanie pliku do katalogu site-packages, 2. Kompilacja do kodu maszynowego procesora, 3. Uruchomienie funkcji main().",
+                        "1. Odszukanie pliku modułu, 2. Skompilowanie do kodu bajtowego (.pyc), jeśli to konieczne, 3. Wykonanie kodu modułu w celu utworzenia obiektów."
                     ],
-        "correctIndex":  0,
-        "explanation":  ""
+        "correctIndex":  2,
+        "explanation":  "Interpreter najpierw lokalizuje plik, następnie w razie potrzeby kompiluje go do kodu bajtowego (`.pyc`), a na końcu wykonuje kod, wypełniając przestrzeń nazw modułu."
     },
     {
         "id":  244,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Który opis najlepiej pasuje do idei tworzenia własnych wyjątków (np. `NegativeBalanceError`)?",
+        "question":  "Dlaczego sekwencyjne użycie instrukcji `from module_A import *` oraz `from module_B import *` jest uznawane za szczególnie niebezpieczne?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "Pozwalają precyzyjnie informować o specyficznych błędach logiki domenowej programu",
-                        "Zastępują wszystkie wyjątki wbudowane Pythona",
-                        "Służą tylko do testowania, nie używa się ich w prawdziwym kodzie"
+                        "Ponieważ pobrane nazwy nie są poprzedzone nazwą modułu i jeśli oba moduły mają atrybut o tej samej nazwie, drugi import po cichu przesłoni (nadpisze) pierwszy.",
+                        "Ponieważ w jednym pliku Pythona wolno użyć operatora gwiazdki (*) przy imporcie maksymalnie jeden raz.",
+                        "Ponieważ taka konstrukcja automatycznie czyści zawartość zmiennej sys.path."
                     ],
         "correctIndex":  0,
-        "explanation":  ""
+        "explanation":  "Import z gwiazdką wprowadza nazwy bezpośrednio do bieżącej przestrzeni nazw, co przy zbieżności nazw prowadzi do trudnego do wykrycia nadpisania wcześniejszych zmiennych (rozwiązaniem jest jawny import lub stosowanie aliasów `as`)."
     },
     {
         "id":  245,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Mamy metodę: Jak poprawnie obsłużyć ten wyjątek przy wywołaniu metody?",
-        "code":  "class Konto:\n    def wyplac(self, kwota):\n        if kwota \u003e self.saldo:\n            raise ValueError(\"Za mało środków\")",
-        "isCodeOptions":  true,
+        "question":  "Jaką rolę w strukturze programu w języku Python pełni tzw. plik najwyższego poziomu (moduł główny)?",
+        "code":  "",
+        "isCodeOptions":  false,
         "options":  [
-                        "try:\n    konto.wyplac(100)\nexcept ValueError as e:\n    print(e)",
-                        "catch ValueError as e:\n    konto.wyplac(100)",
-                        "konto.wyplac(100)"
+                        "Jest to specjalny plik konfiguracyjny biblioteki standardowej, który nie może importować innych modułów.",
+                        "Jest to plik uruchamiany jawnie (bezpośrednio) przez użytkownika, w którym rozpoczyna się wykonywanie programu.",
+                        "Jest to wyłącznie zbiór narzędzi pomocniczych, którego nie wolno uruchamiać bezpośrednio przez interpreter."
                     ],
-        "correctIndex":  0,
-        "explanation":  ""
+        "correctIndex":  1,
+        "explanation":  "Plik najwyższego poziomu (moduł główny) jest przekazywany bezpośrednio interpreterowi do wykonania i stanowi punkt startowy aplikacji."
     },
     {
         "id":  246,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Jak poprawnie zapisać przechwycenie wyjątku i przypisanie go do zmiennej `e`?",
+        "question":  "Do jakich nazw zdefiniowanych w module daje dostęp operacja jego zaimportowania?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "except as e ValueError:",
-                        "except ValueError as e:",
-                        "except(ValueError) -\u003e e:"
+                        "Do nazw zdefiniowanych w zakresie globalnym importowanego modułu.",
+                        "Wyłącznie do klas, ponieważ funkcje i zmienne wymagają osobnej deklaracji eksportu.",
+                        "Wyłącznie do zmiennych lokalnych znajdujących się wewnątrz funkcji tego modułu."
                     ],
-        "correctIndex":  1,
-        "explanation":  ""
+        "correctIndex":  0,
+        "explanation":  "Każdy moduł posiada własną przestrzeń nazw, a importowanie udostępnia nazwy (atrybuty) zdefiniowane w jego zakresie globalnym."
     },
     {
         "id":  247,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Która z poniższych kolejności bloków jest poprawna?",
+        "question":  "Czy zdefiniowanie listy `__all__` lub użycie prefiksu `_` uniemożliwia dostęp do ukrytych zmiennych, gdy zaimportujemy moduł klasyczną instrukcją `import nazwa_modulu`?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "try – finally – except",
-                        "try – else – except – finally",
-                        "try – except – else – finally"
+                        "Nie – instrukcja import daje dostęp do wszystkich zmiennych w module (można je odczytać, a nawet zmodyfikować poprzez nazwa_modulu._zmienna).",
+                        "Tak – zmienne spoza listy __all__ są usuwane z pamięci natychmiast po zakończeniu kompilacji do pliku .pyc.",
+                        "Tak, ale wyłącznie w przypadku obiektów mutowalnych, takich jak listy i słowniki."
                     ],
-        "correctIndex":  2,
-        "explanation":  ""
+        "correctIndex":  0,
+        "explanation":  "Hermetyzacja w modułach Pythona opiera się na konwencji, a ograniczenia `__all__` oraz `_` dotyczą wyłącznie automatycznego kopiowania przy składni `from ... import *`."
     },
     {
         "id":  248,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Które polecenie poprawnie zgłasza wyjątek `ValueError`?",
+        "question":  "Co dzieje się w sytuacji, gdy w różnych miejscach programu wielokrotnie wywołamy instrukcję `import` dla tego samego modułu?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "except ValueError(\"Błąd\")",
-                        "throw ValueError(\"Błąd\")",
-                        "raise ValueError(\"Błąd\")"
+                        "Kod modułu jest wykonywany tylko raz (przy pierwszym imporcie), a do wymuszenia ponownego załadowania konieczne jest użycie funkcji reload.",
+                        "Drugie wywołanie instrukcji import dla tego samego modułu powoduje zgłoszenie błędu ImportError.",
+                        "Przy każdym napotkaniu instrukcji import interpreter od nowa kompiluje i wykonuje cały kod modułu."
                     ],
-        "correctIndex":  2,
-        "explanation":  ""
+        "correctIndex":  0,
+        "explanation":  "Ze względów wydajnościowych moduły są importowane i wykonywane tylko raz; kolejne instrukcje `import` odwołują się do już załadowanego obiektu modułu."
     },
     {
         "id":  249,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Kiedy wykonywany jest blok `else` w konstrukcji `try/except/else`?",
+        "question":  "Jaki charakter mają zmiany wprowadzone w ścieżce wyszukiwania modułów za pomocą instrukcji `sys.path.append(\u0027\u003cścieżka\u003e\u0027)` wewnątrz kodu programu?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "Zawsze, niezależnie od tego, czy wystąpił wyjątek",
-                        "Tylko wtedy, gdy wystąpił wyjątek",
-                        "Tylko wtedy, gdy w bloku try nie zgłoszono żadnego wyjątku"
+                        "Wymagają ponownego uruchomienia komputera, aby interpreter uwzględnił nową ścieżkę przy kolejnym imporcie.",
+                        "Zostają trwale zapisane w rejestrze systemu operacyjnego i zmieniają zmienną PYTHONPATH dla wszystkich innych projektów.",
+                        "Obowiązują wyłącznie na czas trwania danej sesji (aktualnie uruchomionej instancji interpretera) i znikają po zakończeniu programu."
                     ],
         "correctIndex":  2,
-        "explanation":  ""
+        "explanation":  "Modyfikacja listy `sys.path` działa dynamicznie tylko w ramach bieżącego uruchomienia programu i nie zmienia trwale ustawień systemu operacyjnego."
     },
     {
         "id":  250,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Która konstrukcja przechwytuje tylko wyjątki typu `ValueError`?",
+        "question":  "Które zdanie na temat pliku `__init__.py` w pakietach Pythona jest prawdziwe?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "try: ... except ValueError: ...",
-                        "try: ... except Exception: ...",
-                        "try: ... except: ..."
+                        "Kod zapisany w pliku __init__.py jest uruchamiany automatycznie przy pierwszym imporcie pakietu i może służyć m.in. do jego inicjalizacji.",
+                        "Od wersji Pythona 3.3 umieszczanie plików __init__.py w katalogach pakietu jest zabronione i powoduje błąd importu.",
+                        "Plik __init__.py wykonuje się wyłącznie wtedy, gdy użytkownik uruchomi go bezpośrednio z linii poleceń."
                     ],
         "correctIndex":  0,
-        "explanation":  ""
+        "explanation":  "Plik `__init__.py` może być pusty lub zawierać kod Pythona, który wykonuje się automatycznie przy pierwszym imporcie pakietu (np. inicjalizując przestrzeń nazw lub konfigurując `from ... import *`)."
     },
     {
         "id":  251,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Którą konstrukcję wybierzesz, żeby bezpiecznie przekonwertować napis na liczbę całkowitą?",
+        "question":  "Które stwierdzenie poprawnie opisuje relacje między plikiem najwyższego poziomu, plikami pomocniczymi a biblioteką standardową?",
         "code":  "",
-        "isCodeOptions":  true,
+        "isCodeOptions":  false,
         "options":  [
-                        "try:\n    x = int(s)\n    print(\"OK\")\nexcept ValueError:\n    print(\"Niepoprawna liczba\")",
-                        "if int(s):\n    print(\"OK\")\nelse:\n    print(\"Niepoprawna liczba\")",
-                        "x = int(s)\nprint(\"OK\")"
+                        "Tylko plik najwyższego poziomu ma prawo importować moduły biblioteki standardowej.",
+                        "Pliki pomocnicze mogą nie tylko służyć plikowi głównemu, ale również importować się wzajemnie oraz korzystać z biblioteki standardowej.",
+                        "Biblioteka standardowa automatycznie importuje wszystkie pliki pomocnicze z katalogu projektu podczas startu interpretera."
                     ],
-        "correctIndex":  0,
-        "explanation":  ""
+        "correctIndex":  1,
+        "explanation":  "Relacje w strukturze programu mogą być wielokierunkowe – moduły pomocnicze mogą wchodzić w interakcje między sobą oraz korzystać z biblioteki standardowej."
     },
     {
         "id":  252,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Jak poprawnie zdefiniować własną klasę wyjątku w Pythonie?",
+        "question":  "Który atrybut zaimportowanego obiektu modułu jest słownikiem zawierającym spis wszystkich atrybutów jego przestrzeni nazw?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "class MyError: pass",
-                        "class MyError(Exception): pass",
-                        "class MyError(BaseClass): raise Exception"
+                        "__path__",
+                        "__dict__",
+                        "__all__"
                     ],
         "correctIndex":  1,
-        "explanation":  ""
+        "explanation":  "Każdy zaimportowany moduł posiada słownik `__dict__`, którego kluczami są nazwy wszystkich atrybutów (zarówno specjalnych, jak i zdefiniowanych przez autora)."
     },
     {
         "id":  253,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Mamy hierarchię wyjątków: `Exception` jest nadklasą `ValueError`. Jak powinniśmy ułożyć bloki `except`?",
+        "question":  "W katalogu głównym programu znajduje się podkatalog `dir0`, w nim podkatalog `dir1`, a wewnątrz niego moduł `bib.py` z funkcją `func()`. Która instrukcja poprawnie zaimportuje tę funkcję pod aliasem `bibfunc`?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "Najpierw except ValueError:, potem except Exception:",
-                        "Najpierw except Exception:, potem except ValueError:",
-                        "Kolejność nie ma znaczenia"
+                        "from dir0.dir1.bib import func as bibfunc",
+                        "from dir0/dir1/bib import func as bibfunc",
+                        "import dir0.dir1.bib.func as bibfunc"
                     ],
         "correctIndex":  0,
-        "explanation":  ""
+        "explanation":  "Pakiet zamienia hierarchię katalogów na przestrzeń nazw Pythona, w której kolejne podkatalogi i moduły wskazujemy za pomocą operatora kropki."
     },
     {
         "id":  254,
         "module":  "Moduł V",
         "part":  "V.3",
-        "partTitle":  "Obsługa wyjątków w praktyce",
+        "partTitle":  "Moduły i pakiety",
         "isKolokwium2":  true,
-        "question":  "Które stwierdzenie o bloku `finally` jest prawdziwe?",
+        "question":  "Która instrukcja stanowi przykład importu względnego wewnątrz pakietu i co należy zrobić, jeśli moduł z pakietu ma być również uruchamiany bezpośrednio jako skrypt główny?",
         "code":  "",
         "isCodeOptions":  false,
         "options":  [
-                        "Wykonuje się tylko, gdy wyjątek nie wystąpi",
-                        "Wykonuje się tylko, gdy wystąpi wyjątek",
-                        "Wykonuje się zawsze, niezależnie od tego, czy wyjątek wystąpił"
+                        "Import względny to zapis import .Tool; nie wymaga on żadnych zmian przy bezpośrednim uruchamianiu modułu pomocniczego.",
+                        "Import względny to zapis from . import Tool; natomiast przy potrzebie bezpośredniego uruchamiania tego modułu należy rozdzielić sposób importu warunkiem if __name__ == \u0027__main__\u0027:.",
+                        "Import względny to zapis import biblioteka.Tool; działa on identycznie niezależnie od tego, który plik zostanie uruchomiony jako główny."
                     ],
-        "correctIndex":  2,
-        "explanation":  ""
+        "correctIndex":  1,
+        "explanation":  "Kropka w `from . import Tool` oznacza wyszukiwanie względem bieżącego pakietu, a warunek `if __name__ == \u0027__main__\u0027:` pozwala obsłużyć inny układ odniesienia przy bezpośrednim uruchomieniu pliku."
     },
     {
         "id":  255,
